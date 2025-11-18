@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AspireDemoApp.Maui.ViewModels"
+             xmlns:models="clr-namespace:AspireDemoApp.Maui.Models"
+             x:Class="AspireDemoApp.Maui.Views.WeatherPage"
+             x:DataType="viewmodels:WeatherViewModel"
+             Title="Weather">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        
+        <!-- Sky Blue Gradient Background -->
+        <BoxView Grid.RowSpan="3">
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#E3F2FD" Offset="0.0" />
+                    <GradientStop Color="#BBDEFB" Offset="1.0" />
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <!-- Header Section -->
+        <VerticalStackLayout Grid.Row="0" Padding="24,50,24,30" Spacing="8">
+            <Label 
+                Text="Weather Forecast"
+                FontSize="34"
+                FontAttributes="Bold"
+                TextColor="#1565C0"
+                HorizontalOptions="Center"/>
+            <Label 
+                Text="5-Day Weather Outlook"
+                FontSize="16"
+                TextColor="#1976D2"
+                HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <!-- Content Section -->
+        <ScrollView Grid.Row="1" Padding="20,0,20,20">
+            <VerticalStackLayout Spacing="20">
+                
+                <!-- Loading Indicator -->
+                <VerticalStackLayout 
+                    IsVisible="{Binding IsLoading}" 
+                    Padding="40"
+                    Spacing="20"
+                    HorizontalOptions="Center">
+                    <ActivityIndicator 
+                        IsRunning="True"
+                        Color="#1976D2"
+                        HeightRequest="50"
+                        WidthRequest="50"/>
+                    <Label 
+                        Text="Loading weather data..."
+                        FontSize="16"
+                        TextColor="#1976D2"
+                        HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Error Message -->
+                <Border 
+                    IsVisible="{Binding ErrorMessage, Converter={StaticResource IsNotNullConverter}}"
+                    Stroke="#EF5350"
+                    StrokeThickness="2"
+                    Background="#FFEBEE"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20"
+                    Margin="0,10,0,0">
+                    <VerticalStackLayout Spacing="8">
+                        <Label 
+                            Text="?? Error"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#C62828"/>
+                        <Label 
+                            Text="{Binding ErrorMessage}"
+                            TextColor="#D32F2F"
+                            FontSize="14"
+                            LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Weather Cards -->
+                <CollectionView 
+                    ItemsSource="{Binding Forecasts}"
+                    IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                    SelectionMode="None">
+                    
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="40" Spacing="16" HorizontalOptions="Center">
+                            <Label 
+                                Text=""
+                                FontSize="64"
+                                HorizontalOptions="Center"/>
+                            <Label 
+                                Text="No weather data available"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="#1976D2"
+                                HorizontalOptions="Center"/>
+                            <Label 
+                                Text="Tap refresh to load data"
+                                FontSize="14"
+                                TextColor="#42A5F5"
+                                HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                    
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:WeatherForecast">
+                            <Border 
+                                Margin="0,0,0,32"
+                                Stroke="#90CAF9"
+                                StrokeThickness="1"
+                                Background="White"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="24">
+                                
+                                <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="16">
+                                    
+                                    <!-- Date Section -->
+                                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                                        <Label 
+                                            Text="{Binding Date, StringFormat='{0:dddd}'}"
+                                            FontSize="24"
+                                            FontAttributes="Bold"
+                                            TextColor="#0D47A1"/>
+                                        <Label 
+                                            Text="{Binding Date, StringFormat='{0:MMMM dd, yyyy}'}"
+                                            FontSize="15"
+                                            TextColor="#1976D2"/>
+                                    </VerticalStackLayout>
+
+                                    <!-- Weather Condition Icon -->
+                                    <Label 
+                                        Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                                        Text="{Binding TemperatureC}"
+                                        FontSize="80"
+                                        VerticalOptions="Center"
+                                        HorizontalOptions="End"/>
+
+                                    <!-- Temperature Section -->
+                                    <Grid Grid.Row="1" Grid.Column="0" ColumnDefinitions="Auto,Auto" ColumnSpacing="16">
+                                        
+                                        <!-- Celsius -->
+                                        <Border Grid.Column="0" 
+                                                Background="#E3F2FD"
+                                                Stroke="#64B5F6"
+                                                StrokeThickness="1"
+                                                StrokeShape="RoundRectangle 12"
+                                                Padding="16"
+                                                MinimumWidthRequest="100">
+                                            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                                                <Label 
+                                                    Text="Celsius"
+                                                    FontSize="12"
+                                                    TextColor="#1976D2"
+                                                    HorizontalOptions="Center"/>
+                                                <HorizontalStackLayout Spacing="2" HorizontalOptions="Center">
+                                                    <Label 
+                                                        Text="{Binding TemperatureC}"
+                                                        FontSize="32"
+                                                        FontAttributes="Bold"
+                                                        TextColor="#0D47A1"/>
+                                                    <Label 
+                                                        Text="&#176;C"
+                                                        FontSize="20"
+                                                        TextColor="#0D47A1"
+                                                        VerticalOptions="Start"
+                                                        Margin="0,4,0,0"/>
+                                                </HorizontalStackLayout>
+                                            </VerticalStackLayout>
+                                        </Border>
+
+                                        <!-- Fahrenheit -->
+                                        <Border Grid.Column="1"
+                                                Background="#E3F2FD"
+                                                Stroke="#64B5F6"
+                                                StrokeThickness="1"
+                                                StrokeShape="RoundRectangle 12"
+                                                Padding="16"
+                                                MinimumWidthRequest="100">
+                                            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                                                <Label 
+                                                    Text="Fahrenheit"
+                                                    FontSize="12"
+                                                    TextColor="#1976D2"
+                                                    HorizontalOptions="Center"/>
+                                                <HorizontalStackLayout Spacing="2" HorizontalOptions="Center">
+                                                    <Label 
+                                                        Text="{Binding TemperatureF}"
+                                                        FontSize="32"
+                                                        FontAttributes="Bold"
+                                                        TextColor="#0D47A1"/>
+                                                    <Label 
+                                                        Text="&#176;F"
+                                                        FontSize="20"
+                                                        TextColor="#0D47A1"
+                                                        VerticalOptions="Start"
+                                                        Margin="0,4,0,0"/>
+                                                </HorizontalStackLayout>
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </Grid>
+
+                                    <!-- Summary Section -->
+                                    <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                            Background="#BBDEFB"
+                                            Stroke="Transparent"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="16">
+                                        <HorizontalStackLayout Spacing="10">
+
+                                            <Label 
+                                                Text="{Binding Summary}"
+                                                FontSize="16"
+                                                FontAttributes="Bold"
+                                                TextColor="#0D47A1"
+                                                VerticalOptions="Center"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Refresh Button -->
+        <Border Grid.Row="2"
+                Margin="20,0,20,30"
+                Stroke="#1976D2"
+                StrokeThickness="2"
+                Background="#2196F3"
+                StrokeShape="RoundRectangle 14">
+            
+            <Button 
+                Text="Refresh Weather Data"
+                Command="{Binding LoadWeatherCommand}"
+                IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                BackgroundColor="Transparent"
+                TextColor="White"
+                FontSize="17"
+                FontAttributes="Bold"
+                HeightRequest="54"/>
+        </Border>
+
+    </Grid>
+</ContentPage>

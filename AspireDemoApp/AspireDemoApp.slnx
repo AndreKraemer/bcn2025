@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="AspireDemoApp.ApiService/AspireDemoApp.ApiService.csproj" />
+  <Project Path="AspireDemoApp.AppHost/AspireDemoApp.AppHost.csproj" />
+  <Project Path="AspireDemoApp.Maui.ServiceDefaults/AspireDemoApp.Maui.ServiceDefaults.csproj" />
+  <Project Path="AspireDemoApp.Maui/AspireDemoApp.Maui.csproj" />
+  <Project Path="AspireDemoApp.ServiceDefaults/AspireDemoApp.ServiceDefaults.csproj" />
+  <Project Path="AspireDemoApp.Web/AspireDemoApp.Web.csproj" />
+</Solution>
